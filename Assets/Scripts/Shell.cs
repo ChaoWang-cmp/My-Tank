@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+﻿﻿using UnityEngine;
 using System.Collections;
 
 public class Shell : MonoBehaviour {
@@ -14,8 +14,8 @@ public class Shell : MonoBehaviour {
         GameObject.Instantiate(shellExplosionPrefab, transform.position, transform.rotation);
         GameObject.Destroy(this.gameObject);
 
-        if (collider.tag == "Tank") {
-            collider.SendMessage("TakeDamage");
+        if (collider.tag == "Tank" || collider.tag == "Player" || collider.tag == "Enemy") {
+            collider.SendMessage("TakeDamage", SendMessageOptions.DontRequireReceiver);
         }
     }
 

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+﻿﻿using UnityEngine;
 using System.Collections;
 
 public class TankAttack : MonoBehaviour {
@@ -20,10 +20,14 @@ public class TankAttack : MonoBehaviour {
 	// Update is called once per frame
 	void Update () {
 	    if (Input.GetKeyDown(fireKey)) {
-            AudioSource.PlayClipAtPoint(shotAudio,transform.position);
-	        GameObject go = GameObject.Instantiate(shellPrefab, firePosition.position, firePosition.rotation) as GameObject;
-	        go.GetComponent<Rigidbody>().linearVelocity = go.transform.forward*shellSpeed;
-
+            Fire();
 	    }
 	}
+
+    public void Fire() {
+        if(firePosition == null) return;
+        AudioSource.PlayClipAtPoint(shotAudio,transform.position);
+        GameObject go = GameObject.Instantiate(shellPrefab, firePosition.position, firePosition.rotation) as GameObject;
+        go.GetComponent<Rigidbody>().linearVelocity = go.transform.forward*shellSpeed;
+    }
 }

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+﻿﻿using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
 
@@ -9,6 +9,7 @@ public class TankHealth : MonoBehaviour {
     public AudioClip tankExplosionAudio;
 
     public Slider hpSlider;
+    public GameObject coinPrefab;
 
     private int hpTotal;
 
@@ -25,10 +26,23 @@ public class TankHealth : MonoBehaviour {
     void TakeDamage() {
         if (hp <= 0) return;
         hp -= Random.Range(10, 20);
-        hpSlider.value = (float)hp /hpTotal;
+        if(hpSlider) hpSlider.value = (float)hp /hpTotal;
         if (hp <= 0) {//收到伤害之后 血量为0 控制死亡效果
             AudioSource.PlayClipAtPoint(tankExplosionAudio,transform.position);
             GameObject.Instantiate(tankExplosion, transform.position + Vector3.up, transform.rotation);
+            
+            if (gameObject.CompareTag("Enemy")) {
+                if(coinPrefab) {
+                    // Use prefab's original rotation, but set Y position to 0.25 (or keep prefab's Y if you prefer)
+                    // Here we respect the user request: Y = 0.25, Rotation = Prefab's Rotation
+                    Vector3 spawnPos = transform.position;
+                    spawnPos.y = 0.25f; 
+                    
+                    Instantiate(coinPrefab, spawnPos, coinPrefab.transform.rotation);
+                }
+                if(GameManager.Instance) GameManager.Instance.RespawnEnemy();
+            }
+
             GameObject.Destroy(this.gameObject);
         }
     }
